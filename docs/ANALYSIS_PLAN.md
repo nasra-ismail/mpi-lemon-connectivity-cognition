@@ -15,10 +15,35 @@ LPS-2 = β0 + β1(segregation) + β2(age group) + β3(sex)
         + β4(education) + β5(mean framewise displacement) + ε
 ```
 
-The exact LPS-2 score, education coding, transformation, missing-data handling, and
-motion variable will be selected from the dictionaries and audit—not from p-values.
-If individual motion is unavailable for the ready-made matrices, the learning-pass
-model is explicitly exploratory.
+Variables are selected from the dictionaries and audit—not from p-values. Missing-data
+handling is decided after the audit in issue #19. If individual motion is unavailable
+for the ready-made matrices, the learning-pass model is explicitly exploratory.
+
+### Outcome and covariate definitions — issue #17
+
+| Term | Variable | Definition | Reference |
+|---|---|---|---|
+| LPS-2 | `lps2_score` | Source column `LPS_1`: correct rows out of 40; raw, untransformed, higher is better. `LPS_2` contains comments and is not a score | — |
+| Age group | `age_group` | Young: age bins up to 40. Elderly: bins from 55 | Young |
+| Sex | `sex` | Recorded category: 1 = female, 2 = male | Female |
+| Education | `education_group` | Gymnasium or below Gymnasium; unrecognized text is missing | Gymnasium |
+| Motion | `mean_fd` | Not available in the current data; no proxy is used | — |
+
+With motion unavailable, the current model is:
+
+```text
+lps2_score ~ system_segregation + age_group + sex + education_group
+```
+
+This model is explicitly exploratory. If the LEMON confounds files are obtained and
+their column meanings verified, `mean_fd` will be mean framewise displacement in
+millimeters following Power et al. (2012), with a 50 mm radius for rotations.
+
+Prespecified sensitivity check: repeat the model without participants whose LPS-2
+score has an examiner comment (`lps2_comment_flag`).
+
+Reasons and evidence are in `notebooks/11_outcome_covariates.ipynb`. The full variable
+dictionary is `results/variable_dictionary.csv`.
 
 ## Primary network feature
 
