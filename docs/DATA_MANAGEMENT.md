@@ -80,3 +80,19 @@ check identifiability, license terms, and whether an aggregate figure would suff
 Source datasets must be re-downloadable from their documented locations. Analysis
 products must be reproducible from committed code and a locally recorded environment.
 Data are not backed up by pushing them into this repository.
+
+## Participant linkage for issue #18
+
+Download the [INDI MPI-LEMON lookup](https://fcp-indi.s3.amazonaws.com/data/Projects/INDI/MPI-LEMON/name_match.csv)
+to `data/external/lemon_behavioral/name_match.csv`. The copy retrieved on
+2027-01-02 has SHA-256
+`6cd3220b9784c0f0769f3aee474a1bd1cb506203c02d7e54728dc2575e1d205e`.
+Keep the lookup local. Its 228 unique pairs link behavioral `Initial_ID`
+to matrix `INDI_ID`. Both are strings.
+
+After notebooks 04, 07 and 11, run [notebook 12](../notebooks/12_participant_merge.ipynb).
+The batch QC inventory defines matrix availability, including failed matrices.
+The local `data/processed/participant_audit.tsv` covers the union of sources.
+Filter on unequal `has_behavior` and `has_matrix` to inspect unmatched IDs
+in either direction. The local `data/processed/analytical_sample.tsv` contains
+only included rows. Keep both files out of version control.
