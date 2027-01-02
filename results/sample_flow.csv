@@ -1,0 +1,10 @@
+step_or_reason,excluded,remaining
+Union of both sources,0,228
+Behavior only (no matrix record),3,225
+Matrix only (no behavioral record),0,225
+Matrix QC failed or not retained,0,225
+Missing or invalid system segregation,0,225
+Missing LPS-2 score,0,225
+Missing age group,0,225
+Missing sex,0,225
+Missing education group,1,224
